@@ -1,101 +1,76 @@
-# 🎓 Student Management System (Java + JDBC + MySQL)
+# Smart Student Management System (Core Java + JDBC + MySQL)
 
-A **console-based student management system** built using **Java**, **JDBC**, and **MySQL**. This project allows you to perform basic CRUD (Create, Read, Update, Delete) operations on student data using a relational database backend.
+A beginner-friendly, console-based backend project demonstrating:
+- Core Java
+- JDBC
+- MySQL
+- OOP + layered architecture
 
----
+## Project Structure
 
-## 📌 Features
-
-- ➕ Add a new student  
-- 📋 View all students  
-- 🔍 Search student by ID  
-- ✏️ Update student details  
-- ❌ Delete student by ID  
-- 💾 Persistent data storage with MySQL
-
----
-
-## 🛠 Technologies Used
-
-| Tool          | Purpose                         |
-|---------------|----------------------------------|
-| Java          | Programming language             |
-| JDBC          | Java Database Connectivity       |
-| MySQL         | Database for storing student data|
-| MySQL Workbench | GUI client for managing DB     |
-| Maven         | Build & dependency management    |
-| IntelliJ IDEA | (or any IDE) for development     |
-
----
-
-## 🗂️ Project Structure
-
-```
-student-management-jdbc/
-├── src/
-│ ├── Student.java
-│ ├── StudentDAO.java
-│ └── Main.java
+```text
+student-management-system-jdbc/
 ├── pom.xml
-└── README.md
-
----
-
+├── README.md
+├── src/
+│   ├── main/
+│   │   ├── java/com/student/
+│   │   │   ├── App.java
+│   │   │   ├── main/Main.java
+│   │   │   ├── db/DBConnection.java
+│   │   │   ├── model/Student.java
+│   │   │   ├── dao/StudentDAO.java
+│   │   │   ├── dao/StudentDAOImpl.java
+│   │   │   └── service/
+│   │   │       ├── StudentService.java
+│   │   │       └── AdminService.java
+│   │   └── resources/sql/schema.sql
+│   └── test/java/com/student/AppTest.java
 ```
 
-## 🧱 Database Schema
+## Features
 
-```sql
+- Admin Login (username/password)
+- Add Student
+- View Students (sorting + pagination)
+- Search Student by ID or Name
+- Update Student
+- Delete Student
+- Input validation (empty fields, email format, marks range)
+- Simple report (total students + average marks)
 
-CREATE DATABASE student_db;
+## Database Schema + Sample Data
 
-USE student_db;
+Run this SQL file:
+- `src/main/resources/sql/schema.sql`
 
-CREATE TABLE students (
-  id INT PRIMARY KEY AUTO_INCREMENT,
-  name VARCHAR(100),
-  age INT,
-  course VARCHAR(100)
-);
+It contains:
+- `CREATE DATABASE student_db`
+- `CREATE TABLE students (...)`
+- Sample `INSERT` queries
 
+## Default Admin Credentials
+
+- Username: `admin`
+- Password: `admin123`
+
+## Configure DB Credentials
+
+Edit `DBConnection.java`:
+- URL
+- username
+- password
+
+## Build and Run
+
+```bash
+mvn clean compile
+mvn exec:java -Dexec.mainClass=com.student.main.Main
 ```
 
-## 🚀 How to Run
+## Interview-Friendly Talking Points
 
----
-
-1. Clone the repo
-git clone https://github.com/Hussain1204/student-management-system-jdbc.git
-cd student-management-jdbc
-
-2. Setup MySQL DB
-Create the database and table using the schema above.
-
-3. Update DB Credentials
-In StudentDAO.java, modify:
-
-String jdbc = "jdbc:mysql://localhost:3306/student_db";
-String username = "your_mysql_username";
-String password = "your_mysql_password";
-
-4. Build and Run
-Use your IDE or run with Maven:
-mvn compile
-mvn exec:java -Dexec.mainClass=Main
-
-
-## 📷 Sample Output
-Student Management Menu
-1. Add new student
-2. View all students
-3. Update student by ID
-4. Delete student by ID
-5. Search student by ID
-6. Search student by Name
-0. Exit
-Enter your choice:
-
-
-
-
-
+- Why layered architecture improves maintenance and testing.
+- How `PreparedStatement` prevents SQL injection.
+- How validation is handled in service layer.
+- How pagination and sorting improve usability with large datasets.
