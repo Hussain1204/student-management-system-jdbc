@@ -9,8 +9,8 @@ import java.sql.SQLException;
  */
 public class DBConnection {
     private static final String URL = "jdbc:mysql://localhost:3306/student_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "root"; // Change as per your system.
+    private static final String USER = "Hussain";
+    private static final String PASSWORD = "Hussain@1204"; // Change as per your system.
 
     private DBConnection() {
         // Prevent object creation.
